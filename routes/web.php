@@ -31,6 +31,10 @@ use Illuminate\Support\Facades\Route;
 // Página pública: quiénes somos, cómo funciona y accesos a login/registro
 Route::get('/', \App\Http\Controllers\InicioPublicoController::class)->name('inicio');
 
+// Páginas legales públicas (las pide Google para el "Iniciar sesión con Google")
+Route::view('/privacidad', 'publico.legal', ['tipo' => 'privacidad'])->name('privacidad');
+Route::view('/terminos', 'publico.legal', ['tipo' => 'terminos'])->name('terminos');
+
 /* ---------- Sin sesión: login y registro ---------- */
 
 Route::middleware('guest')->group(function () {

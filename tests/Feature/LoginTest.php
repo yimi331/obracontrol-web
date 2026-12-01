@@ -187,4 +187,12 @@ class LoginTest extends TestCase
         $this->withCookie('ultimo_correo', 'ana@prueba.com')
              ->get('/olvide-password?correo=otro@prueba.com')->assertSee('value="otro@prueba.com"', false);
     }
+
+    public function test_paginas_legales_publicas(): void
+    {
+        $this->get('/privacidad')->assertOk()->assertSee('Política de privacidad')->assertSee('Ley 1581');
+        $this->get('/terminos')->assertOk()->assertSee('Términos de uso');
+        $this->get('/')->assertSee(route('privacidad'))->assertSee(route('terminos'));
+        $this->get('/login')->assertSee(route('privacidad'));
+    }
 }

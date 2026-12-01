@@ -290,8 +290,8 @@
       <div class="contenedor pie__contenido">
         <span>© 2026 ObraControl</span>
         <nav>
-          <a href="#">Privacidad</a>
-          <a href="#">Términos de uso</a>
+          <a href="{{ route('privacidad') }}">Privacidad</a>
+          <a href="{{ route('terminos') }}">Términos de uso</a>
           <a href="#">Español · Colombia</a>
         </nav>
       </div>

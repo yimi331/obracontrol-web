@@ -9,7 +9,6 @@ use App\Models\Usuario;
 use App\Support\CuentaGoogle;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -90,8 +89,8 @@ class GoogleController extends Controller
 
         if (! $usuario) {
             $usuario = Cliente::registrar(
-                // Contraseña al azar que nadie conoce: entra con Google
-                ['correo' => $datos['correo'], 'password' => Str::password(32)],
+                // La contraseña que eligió: también puede entrar con correo y contraseña
+                ['correo' => $datos['correo'], 'password' => $request->password],
                 $request->safe()->only(['tipo_persona', 'nombre_razon_social', 'documento', 'telefono']),
                 config('obracontrol.version_politica'),
             )->usuario;

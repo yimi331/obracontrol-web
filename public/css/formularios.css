@@ -164,3 +164,6 @@
   margin-top: 1px;
   flex-shrink: 0;
 }
+.login-form > .error--clave {
+  margin: -10px 0 14px;
+}

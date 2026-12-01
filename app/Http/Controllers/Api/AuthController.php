@@ -104,7 +104,7 @@ class AuthController extends Controller
     }
 
     /**
-     * POST /api/v1/auth/google-registro  { id_token, tipo_persona, nombre_razon_social, documento, telefono, acepta_politica }
+     * POST /api/v1/auth/google-registro  { id_token, tipo_persona, nombre_razon_social, documento, telefono, password, acepta_politica }
      * Crea la cuenta de cliente con el correo de Google (mismas reglas que el registro normal).
      */
     public function googleRegistro(RegistroGoogleRequest $request): JsonResponse
@@ -116,8 +116,8 @@ class AuthController extends Controller
         }
 
         $cliente = Cliente::registrar(
-            // Contraseña al azar que nadie conoce: entra con Google
-            ['correo' => $google['correo'], 'password' => Str::password(32)],
+            // La contraseña que eligió: también puede entrar con correo y contraseña
+            ['correo' => $google['correo'], 'password' => $request->password],
             $request->safe()->only(['tipo_persona', 'nombre_razon_social', 'documento', 'telefono']),
             config('obracontrol.version_politica'),
         );

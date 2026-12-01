@@ -386,6 +386,11 @@
         <p><a href="{{ route('registro') }}">Crear cuenta</a></p>
         <p><a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a></p>
       </div>
+      <div>
+        <h3>Legal</h3>
+        <p><a href="{{ route('privacidad') }}">Política de privacidad</a></p>
+        <p><a href="{{ route('terminos') }}">Términos de uso</a></p>
+      </div>
     </div>
     <div class="contenedor pie__legal">
       <p>© {{ date('Y') }} ObraControl · Todos los valores en COP</p>

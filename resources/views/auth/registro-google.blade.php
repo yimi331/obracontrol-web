@@ -11,7 +11,8 @@
   <h2>Ya casi terminas.</h2>
   <p class="login-subtitle">
     Vas a crear tu cuenta de cliente con <strong>{{ $correo }}</strong>.
-    Completa estos datos una sola vez; después entrarás con el botón de Google.
+    Completa estos datos una sola vez; después podrás entrar con el botón de Google
+    o con tu correo y la contraseña que crees aquí.
   </p>
 
   <x-alerta />
@@ -41,6 +42,16 @@
            value="{{ old('telefono') }}" autocomplete="tel">
     @error('telefono', 'cliente') <small class="error">{{ $message }}</small> @enderror
 
+    <label for="password">Crea una contraseña</label>
+    <div class="password-wrap">
+      <input id="password" name="password" type="password" placeholder="Mínimo 8 caracteres, con letras y números"
+             autocomplete="new-password">
+      <button class="toggle-password" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+      </button>
+    </div>
+    @error('password', 'cliente') <small class="error error--clave">{{ $message }}</small> @enderror
+
     <label class="acepto">
       <input type="checkbox" name="acepta_politica" value="1" @checked(old('acepta_politica'))>
       <span>Acepto los Términos de uso y la Política de privacidad, y autorizo el tratamiento de mis datos personales.</span>
@@ -52,6 +63,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
     </button>
   </form>
+
+  <script src="{{ asset('js/mostrar-password.js') }}"></script>
 
   <p class="signup-note">¿Eres una empresa? <a href="{{ route('registro') }}">Regístrala aquí</a></p>
 @endsection

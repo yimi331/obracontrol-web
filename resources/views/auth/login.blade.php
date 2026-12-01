@@ -119,8 +119,8 @@
     <footer class="footer">
       <p>© 2026 · Obra Control</p>
       <nav aria-label="Enlaces legales">
-        <a href="#">Privacidad</a>
-        <a href="#">Términos de uso</a>
+        <a href="{{ route('privacidad') }}">Privacidad</a>
+        <a href="{{ route('terminos') }}">Términos de uso</a>
         <a href="#">Español · ES</a>
       </nav>
     </footer>

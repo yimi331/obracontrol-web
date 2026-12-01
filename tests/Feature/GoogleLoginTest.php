@@ -79,7 +79,7 @@ class GoogleLoginTest extends TestCase
         $this->documento ??= $this->documentoLibre();
 
         return ['tipo_persona' => 'NATURAL', 'nombre_razon_social' => 'Ana Gómez', 'documento' => $this->documento,
-            'telefono' => '3001234567', 'acepta_politica' => '1'];
+            'telefono' => '3001234567', 'password' => 'MiClave2026', 'acepta_politica' => '1'];
     }
 
     // ---------------- Web ----------------
@@ -135,7 +135,7 @@ class GoogleLoginTest extends TestCase
 
         // Faltan datos: vuelve con los errores
         $this->from('/registro/google')->post('/registro/google', ['tipo_persona' => 'NATURAL'])
-             ->assertRedirect('/registro/google')->assertSessionHasErrorsIn('cliente', ['documento', 'telefono', 'acepta_politica']);
+             ->assertRedirect('/registro/google')->assertSessionHasErrorsIn('cliente', ['documento', 'telefono', 'password', 'acepta_politica']);
         $this->assertGuest();
 
         $this->post('/registro/google', $this->datosCliente())->assertRedirect('/cliente');
@@ -148,6 +148,9 @@ class GoogleLoginTest extends TestCase
         // Ya no se puede volver a usar el formulario
         $this->post('/logout');
         $this->get('/registro/google')->assertRedirect('/login');
+
+        // Y puede entrar también con su correo y la contraseña que creó
+        $this->post('/login', ['correo' => 'nuevo@gmail.com', 'password' => 'MiClave2026'])->assertRedirect('/cliente');
     }
 
     public function test_registro_google_sin_pasar_por_google_lo_manda_al_login(): void
@@ -189,5 +192,9 @@ class GoogleLoginTest extends TestCase
 
         // La segunda vez ya entra directo
         $this->postJson('/api/v1/auth/google', ['id_token' => 'x'])->assertOk()->assertJsonStructure(['token']);
+
+        // Y también con correo y contraseña desde la app
+        $this->postJson('/api/v1/auth/login', ['correo' => 'nuevo@gmail.com', 'password' => 'MiClave2026'])
+             ->assertOk()->assertJsonStructure(['token']);
     }
 }

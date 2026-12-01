@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 /**
  * "Continuar con Google": lo que comparten la web y la app.
@@ -37,6 +38,8 @@ class CuentaGoogle
         }
 
         if (! $r->ok()) {
+            Log::warning('Google (app): token rechazado por Google', ['estado' => $r->status()]);
+
             return null;
         }
 
@@ -46,6 +49,12 @@ class CuentaGoogle
         $verificado      = in_array($d['email_verified'] ?? false, [true, 'true'], true);
 
         if (! $emisorValido || ! $paraObraControl || ! $verificado || empty($d['email'])) {
+            // Sin datos personales: solo qué comprobación falló
+            Log::warning('Google (app): token no válido para ObraControl', [
+                'emisor' => $emisorValido, 'para_obracontrol' => $paraObraControl,
+                'aud' => $d['aud'] ?? null, 'correo_verificado' => $verificado,
+            ]);
+
             return null;
         }
 
