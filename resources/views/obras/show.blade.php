@@ -268,8 +268,8 @@
                 </div>
               @endif
               <div class="campo">
-                <label>Adjuntos</label>
-                <div class="archivo"><x-icono nombre="clip" /><input type="file" name="archivos[]" multiple></div>
+                <label>Fotos y adjuntos</label>
+                <x-selector-fotos nombre="archivos" :maximo="10" />
               </div>
               <button class="boton boton--principal boton--ancho">Registrar novedad</button>
             </form>

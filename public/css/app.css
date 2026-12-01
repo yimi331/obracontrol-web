@@ -372,6 +372,19 @@ form.en-linea { display: inline; }
 .archivo svg { color: var(--antracita-suave); }
 .archivo input[type=file] { font-size: 13px; width: 100%; }
 
+/* Selector de fotos con cámara (novedades) */
+.selector-fotos { display: grid; gap: 10px; padding: 14px; border: 1px dashed #B9B8B3; border-radius: var(--radio-sm); background: #fff; }
+.selector-fotos__botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.selector-fotos__botones .boton { cursor: pointer; gap: 6px; }
+.selector-fotos__botones .boton svg { width: 16px; height: 16px; }
+.boton--deshabilitado { opacity: .45; pointer-events: none; }
+.selector-fotos__miniaturas { display: flex; flex-wrap: wrap; gap: 8px; }
+.selector-fotos__miniaturas:empty { display: none; }
+.selector-fotos__item { position: relative; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; background: var(--cemento, #EEE); display: flex; align-items: center; justify-content: center; }
+.selector-fotos__item img { width: 100%; height: 100%; object-fit: cover; }
+.selector-fotos__nombre { font-size: 10px; padding: 4px; text-align: center; word-break: break-all; }
+.selector-fotos__quitar { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
+
 /* Lista de opciones con casilla (enviar a entidades, etc.) */
 .opciones { display: grid; gap: 8px; }
 .opcion {
