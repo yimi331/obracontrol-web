@@ -84,17 +84,18 @@ class GoogleLoginTest extends TestCase
 
     // ---------------- Web ----------------
 
-    public function test_sin_configurar_no_aparece_el_boton(): void
+    public function test_sin_configurar_el_boton_avisa(): void
     {
         config(['services.google.client_id' => null]);
 
-        $this->get('/login')->assertOk()->assertDontSee('Continuar con Google');
-        $this->get('/auth/google')->assertNotFound();
+        $this->get('/auth/google')->assertRedirect('/login')->assertSessionHasErrors('correo');
+        $this->followingRedirects()->get('/auth/google')->assertSee('todavía no está activado');
     }
 
-    public function test_configurado_el_login_muestra_el_boton(): void
+    public function test_login_y_registro_muestran_el_boton(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Continuar con Google')->assertSee(route('google.redirigir'));
+        $this->get('/login')->assertOk()->assertSee('Iniciar sesión con Google')->assertSee(route('google.redirigir'));
+        $this->get('/registro')->assertOk()->assertSee('Crear cuenta con Google');
     }
 
     public function test_correo_con_cuenta_entra_directo(): void

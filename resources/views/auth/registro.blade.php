@@ -94,6 +94,11 @@
         <hr class="separador">
 
         <!-- ================= FORMULARIO CLIENTE ================= -->
+        <div class="solo-cliente registro-google">
+          <x-boton-google>Crear cuenta con Google</x-boton-google>
+          <p class="texto-separador">o con tus datos:</p>
+        </div>
+
         <form class="formulario solo-cliente" action="{{ route('registro.cliente') }}" method="POST" novalidate>
           @csrf
           <input type="hidden" name="tipo" value="cliente">

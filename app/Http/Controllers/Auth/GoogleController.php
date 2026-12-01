@@ -28,7 +28,10 @@ class GoogleController extends Controller
     /** Paso 1: ir a Google. */
     public function redirigir(): RedirectResponse
     {
-        abort_unless(CuentaGoogle::activo(), 404);
+        if (! CuentaGoogle::activo()) {
+            return redirect()->route('login')->withErrors(['correo' =>
+                'El acceso con Google todavía no está activado. Por ahora entra con tu correo y contraseña.']);
+        }
 
         return $this->driver()->redirect();
     }
@@ -36,7 +39,9 @@ class GoogleController extends Controller
     /** Paso 2: Google vuelve aquí. */
     public function volver(Request $request): RedirectResponse
     {
-        abort_unless(CuentaGoogle::activo(), 404);
+        if (! CuentaGoogle::activo()) {
+            return redirect()->route('login');
+        }
 
         try {
             $google = $this->driver()->user();

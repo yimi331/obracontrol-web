@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Usuario;
-use App\Support\CuentaGoogle;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,10 +34,7 @@ class LoginController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login', [
-            'correoRecordado' => self::correoRecordado(request()),
-            'conGoogle'       => CuentaGoogle::activo(),
-        ]);
+        return view('auth.login', ['correoRecordado' => self::correoRecordado(request())]);
     }
 
     /**

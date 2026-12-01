@@ -74,44 +74,56 @@
   border: 1px solid #b7dfb9;
 }
 
-/* ---------- Continuar con Google (login) ---------- */
-.separador-o {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 14px;
-  color: #8a8d85;
-  font-size: 0.85rem;
-}
-.separador-o::before,
-.separador-o::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid #d9dbd4;
+/* ---------- Iniciar sesión con Google (login y registro) ---------- */
+.texto-separador {
+  margin: 0 0 14px;
+  text-align: center;
+  color: #6f736c;
+  font-size: 17px;
+  font-weight: 300;
 }
 .boton-google {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+  min-height: 50px;
   padding: 12px 16px;
-  border: 1px solid #d0d3cb;
-  border-radius: 10px;
+  border: 1.5px solid #dadce0;
+  border-radius: 8px;
   background: #fff;
-  color: #1f1f1f;
+  color: #3c4043;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background .15s, border-color .15s, box-shadow .15s;
 }
 .boton-google:hover,
 .boton-google:focus-visible {
-  background: #f6f7f4;
-  border-color: #b9bcb3;
+  background: #f8f9fa;
+  border-color: #c4c7c5;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, .15);
 }
 .boton-google svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.nota-google {
+  margin: 8px 0 20px;
+  text-align: center;
+  color: #7c817b;
+  font-size: 11px;
+}
+.registro-google {
+  margin-bottom: 18px;
+}
+.registro-google .boton-google {
+  margin-bottom: 16px;
+}
+.registro-google .texto-separador {
+  margin-bottom: 0;
 }
 
 /* ---------- Completar registro con Google (mismo aspecto que el login) ---------- */
