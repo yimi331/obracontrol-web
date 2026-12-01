@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Usuario;
+use App\Support\CuentaGoogle;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -16,12 +19,26 @@ class LoginController extends Controller
     private const MAX_INTENTOS = 5;
     private const SEGUNDOS_BLOQUEO = 60;
 
+    // Cookie con el último correo que inició sesión en este navegador: lo deja
+    // escrito en el login y en "¿Olvidaste tu contraseña?". Dura un año.
+    public const COOKIE_CORREO = 'ultimo_correo';
+    private const MINUTOS_COOKIE_CORREO = 60 * 24 * 365;
+
+    /** El correo recordado en este navegador ('' si no hay). */
+    public static function correoRecordado(Request $request): string
+    {
+        return (string) $request->cookie(self::COOKIE_CORREO, '');
+    }
+
     /**
      * Muestra el formulario de inicio de sesión.
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.login', [
+            'correoRecordado' => self::correoRecordado(request()),
+            'conGoogle'       => CuentaGoogle::activo(),
+        ]);
     }
 
     /**
@@ -67,21 +84,29 @@ class LoginController extends Controller
         }
 
         RateLimiter::clear($llave);
-        /** @var \App\Models\Usuario $usuario */
-        $usuario = Auth::user();
 
+        return self::ingresar($request, Auth::user());
+    }
+
+    /**
+     * Últimos pasos de cualquier inicio de sesión (correo y contraseña, o Google).
+     */
+    public static function ingresar(Request $request, Usuario $usuario): RedirectResponse
+    {
         // 4. No pueden entrar: una cuenta suspendida (trabajador retirado, sanción...)
         //    ni una cuenta corporativa que el super admin todavía no ha verificado.
         if ($motivo = $usuario->motivoAccesoBloqueado()) {
-            $this->cerrarSesion($request);
+            self::cerrarSesion($request);
 
-            return back()->onlyInput('correo')->withErrors(['correo' => $motivo]);
+            return redirect()->route('login')->withInput(['correo' => $usuario->correo])->withErrors(['correo' => $motivo]);
         }
 
         // 5. Nueva sesión (evita que alguien reutilice una sesión vieja) y
         //    redirección al panel según el rol. intended() lleva a la página que
         //    el usuario intentaba abrir antes de que le pidieran iniciar sesión.
+        Auth::login($usuario);
         $request->session()->regenerate();
+        Cookie::queue(self::COOKIE_CORREO, $usuario->correo, self::MINUTOS_COOKIE_CORREO);
 
         return redirect()->intended(route($usuario->rutaInicio()));
     }
@@ -91,12 +116,12 @@ class LoginController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $this->cerrarSesion($request);
+        self::cerrarSesion($request);
 
         return redirect()->route('login')->with('ok', 'Cerraste sesión correctamente.');
     }
 
-    private function cerrarSesion(Request $request): void
+    private static function cerrarSesion(Request $request): void
     {
         Auth::logout();
         $request->session()->invalidate();      // borra los datos de la sesión

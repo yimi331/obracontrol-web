@@ -38,7 +38,11 @@ class RecuperarPasswordController extends Controller
     /** Paso 1: formulario para pedir el enlace. */
     public function create(): View
     {
-        return view('auth.olvide-password');
+        // Correo ya escrito: el que venía en el login (?correo=) o el último
+        // con el que se inició sesión en este navegador.
+        $correo = (string) request()->query('correo', LoginController::correoRecordado(request()));
+
+        return view('auth.olvide-password', ['correo' => $correo]);
     }
 
     /** Paso 1: envía el enlace al correo. */

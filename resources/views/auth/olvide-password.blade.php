@@ -14,7 +14,7 @@
 
     <label for="correo">Correo electrónico</label>
     <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com"
-           autocomplete="username" value="{{ old('correo') }}" required autofocus>
+           autocomplete="username" value="{{ old('correo', $correo) }}" required autofocus>
 
     <button class="submit-button" type="submit" style="margin-top: 8px">
       <span>Enviar enlace</span>

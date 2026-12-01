@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\CuentaController;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RecuperarPasswordController;
 use App\Http\Controllers\Auth\RegistroController;
@@ -39,6 +40,14 @@ Route::middleware('guest')->group(function () {
     Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
     Route::post('/registro/cliente', [RegistroController::class, 'storeCliente'])->name('registro.cliente');
     Route::post('/registro/entidad', [RegistroController::class, 'storeEntidad'])->name('registro.entidad');
+
+    // Continuar con Google (solo funciona si GOOGLE_CLIENT_ID está en el .env)
+    Route::middleware('throttle:20,1')->group(function () {
+        Route::get('/auth/google', [GoogleController::class, 'redirigir'])->name('google.redirigir');
+        Route::get('/auth/google/callback', [GoogleController::class, 'volver'])->name('google.callback');
+        Route::get('/registro/google', [GoogleController::class, 'create'])->name('registro.google');
+        Route::post('/registro/google', [GoogleController::class, 'store'])->name('registro.google.store');
+    });
 
     // ¿Olvidaste tu contraseña? (los nombres password.* son los que usa Laravel)
     Route::get('/olvide-password', [RecuperarPasswordController::class, 'create'])->name('password.request');

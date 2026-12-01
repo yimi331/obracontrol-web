@@ -31,6 +31,8 @@ Route::prefix('v1')->group(function () {
     Route::post('auth/registro-cliente', [AuthController::class, 'registroCliente'])->middleware('throttle:10,1');
     Route::post('auth/registro-entidad', [AuthController::class, 'registroEntidad'])->middleware('throttle:10,1');
     Route::post('auth/olvide-password', [AuthController::class, 'olvidePassword'])->middleware('throttle:6,1');
+    Route::post('auth/google', [AuthController::class, 'google'])->middleware('throttle:20,1');
+    Route::post('auth/google-registro', [AuthController::class, 'googleRegistro'])->middleware('throttle:10,1');
 
     Route::middleware('auth:sanctum')->group(function () {
 

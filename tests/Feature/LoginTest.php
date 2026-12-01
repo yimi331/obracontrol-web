@@ -164,4 +164,27 @@ class LoginTest extends TestCase
         $this->actingAs($cliente)->post('/logout')->assertRedirect('/login');
         $this->get('/login')->assertSee('Cerraste sesión correctamente.');
     }
+
+    public function test_recuerda_el_correo_para_el_login_y_olvide_password(): void
+    {
+        $this->crearUsuario(Rol::CLIENTE, 'ana@prueba.com');
+
+        // Sin haber iniciado sesión antes, los campos salen vacíos
+        $this->get('/olvide-password')->assertOk()->assertDontSee('value="ana@prueba.com"', false);
+
+        // Al iniciar sesión queda guardado el correo en una cookie
+        $this->post('/login', ['correo' => ' Ana@Prueba.com ', 'password' => 'Clave12345'])
+             ->assertCookie('ultimo_correo', 'ana@prueba.com');
+        $this->post('/logout');
+
+        // ...y aparece ya escrito en el login y en "¿Olvidaste tu contraseña?"
+        $this->withCookie('ultimo_correo', 'ana@prueba.com')
+             ->get('/login')->assertSee('value="ana@prueba.com"', false);
+        $this->withCookie('ultimo_correo', 'ana@prueba.com')
+             ->get('/olvide-password')->assertSee('value="ana@prueba.com"', false);
+
+        // El correo escrito en el login (?correo=) tiene prioridad
+        $this->withCookie('ultimo_correo', 'ana@prueba.com')
+             ->get('/olvide-password?correo=otro@prueba.com')->assertSee('value="otro@prueba.com"', false);
+    }
 }

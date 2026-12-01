@@ -101,6 +101,46 @@ php artisan test
 Deben pasar las 26 pruebas. Usan la misma base de datos del `.env`, así que córranlas en una base
 recién instalada (antes de los datos demo): crean usuarios y obras de prueba.
 
+## 4.3 Continuar con Google (opcional)
+
+Mientras `GOOGLE_CLIENT_ID` esté vacío en el `.env`, el botón de Google no aparece y todo
+funciona con correo y contraseña. Para activarlo:
+
+1. Entrar a <https://console.cloud.google.com/> con una cuenta de Google y crear un proyecto
+   (por ejemplo "ObraControl").
+2. **API y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre "ObraControl",
+   correo de soporte. En *Usuarios de prueba* agregar los correos que van a entrar con Google
+   (mientras la app esté "en pruebas", solo esos pueden).
+3. **Credenciales → Crear credenciales → ID de cliente de OAuth → Aplicación web**.
+   En *URI de redireccionamiento autorizados* agregar **todas** las direcciones por donde se entra:
+   - `http://127.0.0.1:8000/auth/google/callback`
+   - `http://localhost:8000/auth/google/callback`
+   - `https://composer-duckling-name.ngrok-free.dev/auth/google/callback` (el dominio fijo de ngrok)
+
+   Las direcciones de Cloudflare (`*.trycloudflare.com`) cambian cada vez, así que con ellas
+   el botón de Google no funciona: se entra con correo y contraseña.
+4. Copiar el *ID de cliente* y el *Secreto* al `.env`:
+
+   ```env
+   GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxx
+   ```
+
+   y correr `php artisan config:clear`.
+5. **Para la app Android**, crear otra credencial: *ID de cliente de OAuth → Android*, con
+   paquete `co.obracontrol.obracontrol_app` y la huella SHA-1 de la llave con la que se firma el
+   APK (se ve con `cd app_movil/android` y `./gradlew signingReport`). Esta no se copia a ningún
+   lado; solo le dice a Google que confíe en el APK. Luego compilar el APK con el ID **web**:
+
+   ```powershell
+   flutter build apk --dart-define=BUZON=... --dart-define=GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+   ```
+
+Cómo funciona: si el correo de Google ya tiene cuenta (de cualquier rol), entra directo. Si es
+nuevo, se le piden los datos de cliente (tipo de persona, nombre, documento, celular y la
+política) y queda como **cliente**. Las empresas se siguen registrando con el formulario normal
+(necesitan NIT y certificado) y después pueden entrar con Google si usan el mismo correo.
+
 ## 5. Probar el flujo completo
 
 Con su super admin y dos navegadores (o una ventana normal y otra de incógnito):

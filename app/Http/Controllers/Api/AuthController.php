@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegistroClienteRequest;
 use App\Http\Requests\Auth\RegistroEntidadRequest;
+use App\Http\Requests\Auth\RegistroGoogleRequest;
 use App\Models\Cliente;
 use App\Models\Entidad;
 use App\Models\Usuario;
+use App\Support\CuentaGoogle;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -77,6 +79,61 @@ class AuthController extends Controller
         );
 
         return response()->json($this->conToken($cliente->usuario, 'app-movil'), 201);
+    }
+
+    /**
+     * POST /api/v1/auth/google  { id_token, dispositivo? }
+     * "Continuar con Google" desde la app. Si el correo ya tiene cuenta, entra
+     * (devuelve el token). Si no, responde registro_pendiente con el correo y el
+     * nombre, para que la app pida los datos que faltan y llame a google-registro.
+     */
+    public function google(Request $request): JsonResponse
+    {
+        $google = $this->cuentaGoogle($request);
+
+        $usuario = Usuario::where('correo', $google['correo'])->first();
+        if (! $usuario) {
+            return response()->json(['registro_pendiente' => true, ...$google]);
+        }
+
+        if ($motivo = $usuario->motivoAccesoBloqueado()) {
+            throw ValidationException::withMessages(['correo' => $motivo]);
+        }
+
+        return response()->json($this->conToken($usuario, $request->input('dispositivo', 'app-movil')));
+    }
+
+    /**
+     * POST /api/v1/auth/google-registro  { id_token, tipo_persona, nombre_razon_social, documento, telefono, acepta_politica }
+     * Crea la cuenta de cliente con el correo de Google (mismas reglas que el registro normal).
+     */
+    public function googleRegistro(RegistroGoogleRequest $request): JsonResponse
+    {
+        $google = $this->cuentaGoogle($request);
+
+        if (Usuario::where('correo', $google['correo'])->exists()) {
+            throw ValidationException::withMessages(['correo' => 'Ya existe una cuenta con ese correo. Usa "Continuar con Google" para entrar.']);
+        }
+
+        $cliente = Cliente::registrar(
+            // Contraseña al azar que nadie conoce: entra con Google
+            ['correo' => $google['correo'], 'password' => Str::password(32)],
+            $request->safe()->only(['tipo_persona', 'nombre_razon_social', 'documento', 'telefono']),
+            config('obracontrol.version_politica'),
+        );
+
+        return response()->json($this->conToken($cliente->usuario, 'app-movil'), 201);
+    }
+
+    /** Valida el id_token de Google que manda la app. */
+    private function cuentaGoogle(Request $request): array
+    {
+        abort_unless(CuentaGoogle::activo(), 404, 'El acceso con Google no está activado en el servidor.');
+
+        $request->validate(['id_token' => ['required', 'string']], ['id_token.required' => 'Falta la cuenta de Google.']);
+
+        return CuentaGoogle::verificarIdToken($request->string('id_token'))
+            ?? throw ValidationException::withMessages(['correo' => 'No pudimos verificar tu cuenta de Google. Inténtalo de nuevo.']);
     }
 
     /**
