@@ -1,0 +1,75 @@
+/* =========================================================
+   ObraControl – Estilos compartidos del login y el registro
+   Errores de validación, listas desplegables y alertas.
+   Se carga después de index.css o registro.css.
+   ========================================================= */
+
+/* Mensaje de error debajo de un campo */
+.campo .error,
+.error {
+  display: block;
+  font-size: 11px;
+  color: #B3261E;
+  margin-top: 6px;
+}
+
+/* Error que va solo (ej. debajo de la casilla de la política) */
+.error--bloque {
+  font-size: 12px;
+  margin: -10px 0 14px;
+}
+
+/* Lista desplegable con el mismo aspecto que los inputs del registro */
+.campo select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #2B2D2F;
+  background: #F7F7F5;
+  border: 1px solid #D6D5D0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.campo select:focus {
+  outline: none;
+  border-color: #2B2D2F;
+  box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.35);
+}
+
+/* Alertas de la sesión (componente <x-alerta />) */
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.alerta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alerta-error {
+  background: #fdecea;
+  color: #8a1c13;
+  border: 1px solid #f5c2bd;
+}
+
+.alerta-ok {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #b7dfb9;
+}

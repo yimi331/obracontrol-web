@@ -1,0 +1,130 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Mensajes de validación en español
+|--------------------------------------------------------------------------
+| Laravel usa estos textos cuando una regla de validación falla y no hay un
+| mensaje propio. Se activan con APP_LOCALE=es en el .env.
+| :attribute se reemplaza por el nombre del campo (ver 'attributes' al final).
+*/
+
+return [
+    'accepted'        => 'Debes aceptar :attribute.',
+    'after'           => ':Attribute debe ser una fecha posterior a :date.',
+    'after_or_equal'  => ':Attribute debe ser una fecha igual o posterior a :date.',
+    'array'           => ':Attribute debe ser una lista.',
+    'before'          => ':Attribute debe ser una fecha anterior a :date.',
+    'before_or_equal' => ':Attribute debe ser una fecha igual o anterior a :date.',
+    'between'         => [
+        'numeric' => ':Attribute debe estar entre :min y :max.',
+        'string'  => ':Attribute debe tener entre :min y :max caracteres.',
+        'file'    => ':Attribute debe pesar entre :min y :max kilobytes.',
+        'array'   => ':Attribute debe tener entre :min y :max elementos.',
+    ],
+    'boolean'         => ':Attribute debe ser sí o no.',
+    'confirmed'       => 'La confirmación de :attribute no coincide.',
+    'current_password'=> 'La contraseña actual no es correcta.',
+    'date'            => ':Attribute no es una fecha válida.',
+    'different'       => ':Attribute debe ser diferente de :other.',
+    'distinct'        => ':Attribute tiene un valor repetido.',
+    'email'           => ':Attribute no tiene un formato válido.',
+    'exists'          => ':Attribute seleccionado no existe.',
+    'file'            => ':Attribute debe ser un archivo.',
+    'filled'          => ':Attribute es obligatorio.',
+    'gt'              => [
+        'numeric' => ':Attribute debe ser mayor que :value.',
+    ],
+    'gte'             => [
+        'numeric' => ':Attribute debe ser mayor o igual que :value.',
+    ],
+    'image'           => ':Attribute debe ser una imagen.',
+    'in'              => ':Attribute no es una opción válida.',
+    'integer'         => ':Attribute debe ser un número entero.',
+    'max'             => [
+        'numeric' => ':Attribute no puede ser mayor que :max.',
+        'string'  => ':Attribute no puede tener más de :max caracteres.',
+        'file'    => ':Attribute no puede pesar más de :max kilobytes.',
+        'array'   => ':Attribute no puede tener más de :max elementos.',
+    ],
+    'mimes'           => ':Attribute debe ser un archivo de tipo: :values.',
+    'min'             => [
+        'numeric' => ':Attribute debe ser al menos :min.',
+        'string'  => ':Attribute debe tener al menos :min caracteres.',
+        'file'    => ':Attribute debe pesar al menos :min kilobytes.',
+        'array'   => ':Attribute debe tener al menos :min elementos.',
+    ],
+    'numeric'         => ':Attribute debe ser un número.',
+    'regex'           => ':Attribute no tiene un formato válido.',
+    'required'        => ':Attribute es obligatorio.',
+    'required_if'     => ':Attribute es obligatorio cuando :other es :value.',
+    'required_with'   => ':Attribute es obligatorio cuando se llena :values.',
+    'same'            => ':Attribute y :other deben coincidir.',
+    'size'            => [
+        'string' => ':Attribute debe tener :size caracteres.',
+    ],
+    'string'          => ':Attribute debe ser un texto.',
+    'unique'          => 'Ya existe un registro con ese valor de :attribute.',
+    'uploaded'        => ':Attribute no se pudo subir. Revise que no pese demasiado.',
+
+    'custom' => [],
+
+    /*
+    | Nombres legibles de los campos. "fecha_fin" se muestra como "la fecha de fin".
+    */
+    'attributes' => [
+        'acepta_politica'      => 'la política de tratamiento de datos',
+        'archivos'             => 'los archivos',
+        'archivos.*'           => 'cada archivo',
+        'calificacion_estrellas' => 'la calificación',
+        'cantidad'             => 'la cantidad',
+        'certificado'          => 'el certificado',
+        'codigo'               => 'el código',
+        'comentario'           => 'el comentario',
+        'correo'               => 'el correo',
+        'decision'             => 'la decisión',
+        'descripcion'          => 'la descripción',
+        'detalle'              => 'el detalle',
+        'dias_solicitados'     => 'los días solicitados',
+        'direccion_obra'       => 'la dirección de la obra',
+        'documento'            => 'el documento',
+        'entidades'            => 'las entidades',
+        'es_lider'             => 'puede ser líder',
+        'estado'               => 'el estado',
+        'fecha_fin'            => 'la fecha de fin',
+        'fecha_fin_estimada'   => 'la fecha de fin estimada',
+        'fecha_inicio'         => 'la fecha de inicio',
+        'foto'                 => 'la foto',
+        'id_lider'             => 'el líder',
+        'id_material'          => 'el material',
+        'id_trabajador'        => 'el trabajador',
+        'items'                => 'los ítems',
+        'items.*.cantidad'     => 'la cantidad',
+        'items.*.detalle'      => 'el detalle',
+        'items.*.id_material'  => 'el material',
+        'items.*.valor_unitario' => 'el valor unitario',
+        'motivo'               => 'el motivo',
+        'nit'                  => 'el NIT',
+        'nombre'               => 'el nombre',
+        'nombre_razon_social'  => 'el nombre o razón social',
+        'observacion'          => 'la observación',
+        'password'             => 'la contraseña',
+        'password_actual'      => 'la contraseña actual',
+        'plazo_estimado'       => 'el plazo estimado',
+        'presupuesto_estimado' => 'el presupuesto estimado',
+        'razon_social'         => 'la razón social',
+        'rol_en_actividad'     => 'el rol en la actividad',
+        'tamano_max_mb'        => 'el tamaño máximo',
+        'telefono'             => 'el teléfono',
+        'telefono_contacto'    => 'el teléfono de contacto',
+        'tipo'                 => 'el tipo',
+        'tipo_novedad'         => 'el tipo de novedad',
+        'tipo_obra'            => 'el tipo de obra',
+        'tipo_persona'         => 'el tipo de persona',
+        'tipo_plazo'           => 'el tipo de plazo',
+        'titulo'               => 'el título',
+        'unidad_medida'        => 'la unidad de medida',
+        'valor'                => 'el valor',
+        'valor_unitario'       => 'el valor unitario',
+    ],
+];

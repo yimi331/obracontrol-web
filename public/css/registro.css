@@ -1,0 +1,579 @@
+/* =========================================================
+   ObraControl – Crear cuenta (registro.blade.php)
+   Copia del login.css del proyecto HTML.
+   Paleta 60-30-10:
+   60% gris cemento | 30% antracita | 10% amarillo obra
+   ========================================================= */
+
+:root {
+  /* 60% – Fondo */
+  --cemento: #E9E8E4;
+  --cemento-claro: #F7F7F5;
+  --borde: #D6D5D0;
+
+  /* 30% – Estructura y textos */
+  --antracita: #2B2D2F;
+  --antracita-suave: #5A5D60;
+
+  /* 10% – Acento */
+  --amarillo: #F5B800;
+  --amarillo-hover: #E0A800;
+
+  --radio: 8px;
+  --sombra: 0 2px 10px rgba(43, 45, 47, 0.08);
+  --fuente: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente);
+  background: var(--cemento);
+  color: var(--antracita);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.oculto {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Cambio Cliente / Corporativo (solo CSS) ---------- */
+.solo-corporativo { display: none; }
+
+#tipo-corporativo:checked ~ .pagina .solo-cliente { display: none; }
+#tipo-corporativo:checked ~ .pagina .solo-corporativo { display: block; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  border-bottom: 1px solid var(--borde);
+}
+
+.encabezado__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Espacio del logo: el alto manda, el ancho se ajusta solo */
+.logo__imagen {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+
+.ayuda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* ---------- Principal ---------- */
+.principal {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  padding-top: 34px;
+  padding-bottom: 34px;
+  align-items: start;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 640px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 28px 40px;
+  color: #fff;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 40%, rgba(20, 21, 22, 0.85) 100%),
+    url("../img/fotos/registro.jpg") center / cover no-repeat,
+    linear-gradient(160deg, #9DA3A6 0%, #5C6164 55%, #2B2D2F 100%);
+}
+
+.etiqueta {
+  align-self: flex-start;
+  background: rgba(43, 45, 47, 0.75);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.hero h2 {
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 600;
+  margin-bottom: 18px;
+  max-width: 440px;
+}
+
+.hero p {
+  font-size: 15px;
+  max-width: 470px;
+  color: #E9E8E4;
+}
+
+/* Destacado inferior */
+.destacado {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.destacado__imagen {
+  width: 108px;
+  height: 74px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background:
+    url("../img/fotos/registro-planos.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #B9BCBD, #6E7275);
+}
+
+.destacado h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.destacado p {
+  font-size: 13px;
+  color: var(--antracita-suave);
+}
+
+/* Tarjeta del formulario */
+.tarjeta {
+  background: var(--cemento-claro);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  padding: 30px 30px 26px;
+}
+
+.migas {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--antracita-suave);
+  margin-bottom: 6px;
+}
+
+.tarjeta h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: var(--antracita-suave);
+  margin-bottom: 22px;
+}
+
+.pregunta {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Selector de tipo de cuenta */
+.selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.selector__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 1px solid var(--antracita);
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.selector__opcion .check {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+.selector__opcion:hover {
+  background: var(--cemento);
+}
+
+#tipo-cliente:checked ~ .pagina .opcion-cliente,
+#tipo-corporativo:checked ~ .pagina .opcion-corporativo {
+  background: var(--antracita);
+  color: #fff;
+}
+
+#tipo-cliente:checked ~ .pagina .opcion-cliente .check,
+#tipo-corporativo:checked ~ .pagina .opcion-corporativo .check {
+  display: block;
+}
+
+/* Foco visible con teclado */
+#tipo-cliente:focus-visible ~ .pagina .opcion-cliente,
+#tipo-corporativo:focus-visible ~ .pagina .opcion-corporativo {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 2px;
+}
+
+.ayuda-tipo {
+  font-size: 12px;
+  color: var(--antracita-suave);
+  margin-top: 8px;
+}
+
+.separador {
+  border: none;
+  border-top: 1px solid var(--borde);
+  margin: 20px 0;
+}
+
+/* Formularios */
+.formulario .seccion {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--antracita-suave);
+  margin-bottom: 12px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--antracita);
+  background: var(--cemento-claro);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo input::placeholder {
+  color: #8A8D90;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--antracita);
+  box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.35);
+}
+
+.campo input[readonly] {
+  color: var(--antracita-suave);
+}
+
+.campo small {
+  display: block;
+  font-size: 11px;
+  color: var(--antracita-suave);
+  margin-top: 8px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.campo-clave {
+  position: relative;
+}
+
+.campo-clave input {
+  padding-right: 42px;
+}
+
+.ojo {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--antracita);
+  display: flex;
+}
+
+/* Aviso de entidad en BORRADOR */
+.aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: var(--antracita-suave);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+
+.aviso svg {
+  color: var(--antracita);
+  margin-top: 1px;
+}
+
+/* Aceptación de política */
+.acepto {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+.acepto input {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: var(--antracita);
+  flex-shrink: 0;
+}
+
+/* Botón principal (10% amarillo, texto antracita) */
+.boton-principal {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--antracita);
+  background: var(--amarillo);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.boton-principal svg {
+  width: 15px;
+  height: 15px;
+}
+
+.boton-principal:hover {
+  background: var(--amarillo-hover);
+}
+
+.boton-principal:focus-visible {
+  outline: 3px solid var(--antracita);
+  outline-offset: 2px;
+}
+
+.ya-tienes {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.ya-tienes a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Beneficios ---------- */
+.beneficios {
+  background: var(--cemento-claro);
+  border-top: 1px solid var(--borde);
+  padding: 30px 0 28px;
+}
+
+.beneficios__grilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.beneficios__titulo {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.beneficio h3 {
+  font-size: 13px;
+  margin: 10px 0 8px;
+}
+
+.beneficio p {
+  font-size: 12px;
+  color: var(--antracita-suave);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  padding: 22px 0;
+  font-size: 11px;
+  color: var(--antracita-suave);
+}
+
+.pie__contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pie nav {
+  display: flex;
+  gap: 16px;
+}
+
+.pie a:hover {
+  color: var(--antracita);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .principal {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .beneficios__grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contenedor {
+    padding: 0 16px;
+  }
+
+  .encabezado__contenido {
+    height: 64px;
+  }
+
+  .logo__imagen {
+    height: 48px;
+  }
+
+  .ayuda {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .tarjeta {
+    padding: 22px 18px;
+  }
+
+  .tarjeta h1 {
+    font-size: 26px;
+  }
+
+  .fila,
+  .beneficios__grilla {
+    grid-template-columns: 1fr;
+  }
+
+  .fila {
+    gap: 0;
+  }
+
+  .destacado {
+    display: none;
+  }
+}
+
+/* Descripción y certificado del registro corporativo (mismo estilo que los inputs) */
+.campo textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--antracita);
+  background: var(--cemento-claro);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  resize: vertical;
+}
+.campo textarea::placeholder { color: #8A8D90; }
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--antracita);
+  box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.35);
+}
+.campo input[type="file"] {
+  height: auto;
+  padding: 9px 12px;
+  cursor: pointer;
+}
